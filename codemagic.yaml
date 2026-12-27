@@ -1,0 +1,18 @@
+workflows:
+  ios-unsigned:
+    name: Build AchatsMaison iOS
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Generate Xcode Project
+        script: xcodegen generate
+      - name: Build Unsigned IPA
+        script: |
+          xcodebuild -project AchatsMaison.xcodeproj -scheme AchatsMaison -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+          mkdir -p Payload
+          cp -r build/Release-iphoneos/AchatsMaison.app Payload/
+          zip -r AchatsMaison.ipa Payload
+    artifacts:
+      - AchatsMaison.ipa
