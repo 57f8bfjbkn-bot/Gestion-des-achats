@@ -1,0 +1,23 @@
+name: Build iOS IPA
+on: [workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode Project
+        run: xcodegen generate
+      - name: Build Unsigned IPA
+        run: |
+          xcodebuild -project AchatsMaison.xcodeproj -scheme AchatsMaison -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+          mkdir -p Payload
+          cp -r build/Release-iphoneos/AchatsMaison.app Payload/
+          zip -r AchatsMaison.ipa Payload
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: AchatsMaison-iOS
+          path: AchatsMaison.ipa
