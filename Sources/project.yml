@@ -1,0 +1,15 @@
+name: AchatsMaison
+options:
+  bundleIdPrefix: com.maison
+targets:
+  AchatsMaison:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [Sources]
+    info:
+      path: Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSCameraUsageDescription: "Scanner vos tickets de caisse"
+        NSPhotoLibraryUsageDescription: "Importer une photo de ticket de caisse"
